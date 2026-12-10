@@ -3,6 +3,9 @@ from clients.http.client import HTTPClient
 from typing import TypedDict
 
 class CreateUserRequestDict(TypedDict):
+    """
+    Структура данных для создания пользователя.
+    """
     email: str
     lastName: str
     firstName: str
