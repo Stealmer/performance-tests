@@ -26,3 +26,4 @@ class HTTPClient:
         :param json: Данные в формате JSON.
         :return: Объект Response с данными ответа.
         """
+        return self.client.post(url, json=json)
