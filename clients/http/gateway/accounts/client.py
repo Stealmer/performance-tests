@@ -1,4 +1,5 @@
 from clients.http.client import HTTPClient
+from clients.http.gateway.client import build_gateway_http_client
 from httpx import Response, QueryParams
 from typing import TypedDict
 
@@ -77,3 +78,10 @@ class AccountsGatewayHTTPClient(HTTPClient):
         :return: Объект httpx.Response с результатом операции.
         """
         return self.post('api/v1/accounts/open-credit-card-account', json=request)
+
+def build_cards_gateway_http_client() -> AccountsGatewayHTTPClient:
+    """
+    Функция создает экземпляр AccountsGatewayHTTPClient с уже настроенным HTTP-клиентом.
+    :return: Готовый к использованию AccountsGatewayHTTPClient.
+    """
+    return AccountsGatewayHTTPClient(client=build_gateway_http_client())

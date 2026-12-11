@@ -1,6 +1,8 @@
 from clients.http.client import HTTPClient
+from clients.http.gateway.client import build_gateway_http_client
 from httpx import Response, QueryParams
 from typing import TypedDict
+
 
 class GetOperationsQueryDict(TypedDict):
     """
@@ -156,3 +158,10 @@ class OperationsGatewayHTTPClient(HTTPClient):
         :return: Ответ сервера (объект httpx.Response)
         """
         return self.post('/api/v1/operations/make-cash-withdrawal-operation', json=request)
+
+def build_operations_gateway_http_client() -> OperationsGatewayHTTPClient:
+    """
+    Функция создает экземпляр OperationsGatewayHTTPClient с уже настроенным HTTP-клиентом.
+    :return: Готовый к использованию экземпляр UsersGatewayHTTPClient.
+    """
+    return OperationsGatewayHTTPClient(client=build_gateway_http_client())
