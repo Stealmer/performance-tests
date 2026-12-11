@@ -102,22 +102,57 @@ class OperationsGatewayHTTPClient(HTTPClient):
         return self.get(f'/api/v1/operations/{operation_id}')
 
     def make_fee_operation_api(self, request: MakeFeeOperationRequestDict) -> Response:
+        """
+        Создает операцию комиссии.
+        :param request: Тело запроса с параметрами операции.
+        :return: Ответ сервера (объект httpx.Response)
+        """
         return self.post('/api/v1/operations/make-fee-operation', json=request)
 
     def make_top_up_operation_api(self, request: MakeTopUpOperationRequestDict) -> Response:
+        """
+        Создает операцию пополнения счета.
+        :param request: Тело запроса с параметрами операции.
+        :return: Ответ сервера (объект httpx.Response)
+        """
         return self.post('/api/v1/operations/make-top-up-operation', json=request)
 
     def make_cashback_operation_api(self, request: MakeCashbackOperationRequestDict) -> Response:
+        """
+        Создает операцию начисления кэшбэка.
+        :param request: Тело запроса с параметрами операции.
+        :return: Ответ сервера (объект httpx.Response)
+        """
         return self.post('/api/v1/operations/make-cashback-operation', json=request)
 
     def make_transfer_operation_api(self, request: MakeTransferOperationRequestDict) -> Response:
+        """
+        Создает операцию перевода средств.
+        :param request: Тело запроса с параметрами операции.
+        :return: Ответ сервера (объект httpx.Response)
+        """
         return self.post('/api/v1/operations/make-transfer-operation', json=request)
 
     def make_purchase_operation_api(self, request: MakePurchaseOperationRequestDict) -> Response:
+        """
+        Создает операцию покупки.
+        :param request: Тело запроса с параметрами операции.
+        :return: Ответ сервера (объект httpx.Response)
+        """
         return self.post('/api/v1/operations/make-purchase-operation', json=request)
 
     def make_bill_payment_operation_api(self, request: MakeBillPaymentOperationRequestDict) -> Response:
+        """
+        Создает операцию оплаты счета.
+        :param request: Тело запроса с параметрами операции.
+        :return: Ответ сервера (объект httpx.Response)
+        """
         return self.post('/api/v1/operations/make-bill-payment-operation', json=request)
 
     def make_cash_withdrawal_operation_api(self, request: MakeCashWithdrawalOperationRequestDict) -> Response:
+        """
+        Создает операцию снятия наличных средств.
+        :param request: Тело запроса с параметрами операции.
+        :return: Ответ сервера (объект httpx.Response)
+        """
         return self.post('/api/v1/operations/make-cash-withdrawal-operation', json=request)
