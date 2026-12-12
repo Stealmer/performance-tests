@@ -24,7 +24,7 @@ class OperationSummaryDict(TypedDict):
     receivedAmount: float
     cashbackAmount: float
 
-class OperationReceiptDict:
+class OperationReceiptDict(TypedDict):
     """
     Описание структуры чека операции.
     """
