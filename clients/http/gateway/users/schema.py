@@ -21,6 +21,8 @@ class CreateUserRequestSchema(BaseModel):
     """
     Структура данных для создания пользователя.
     """
+    model_config = ConfigDict(populate_by_name=True)
+
     email: EmailStr
     last_name: str = Field(alias='lastName')
     first_name: str = Field(alias='firstName')
