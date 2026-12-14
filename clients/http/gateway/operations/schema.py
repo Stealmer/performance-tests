@@ -34,9 +34,9 @@ class OperationSummarySchema(BaseModel):
     """
     Описание структуры подсчетов операций по счету.
     """
-    spentAmount: float
-    receivedAmount: float
-    cashbackAmount: float
+    spent_amount: float = Field(alias='spentAmount')
+    received_amount: float = Field(alias='receivedAmount')
+    cashback_amount: float = Field(alias='cashbackAmount')
 
 class OperationReceiptSchema(BaseModel):
     """
@@ -154,7 +154,7 @@ class MakePurchaseOperationRequestSchema(MakeOperationRequestSchema):
     """
     Структура запроса для создания операции покупки.
     """
-    category: str
+    category: str = Field()
 
 class MakePurchaseOperationResponseSchema(MakeOperationResponseSchema):
     """
@@ -194,7 +194,7 @@ def test_data(card_id, account_id):
     :return:
     """
     return MakeOperationRequestSchema(
-        status="COMPLETED",
+        status=OperationStatus.COMPLETED,
         amount=55.77,
         cardId=card_id,
         accountId=account_id

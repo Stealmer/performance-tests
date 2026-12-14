@@ -1,0 +1,105 @@
+from faker import Faker
+from faker.contrib.pytest.plugin import faker
+from faker.providers.python import TEnum
+import time
+
+class Fake:
+    """
+    Класс для генерации случайных тестовых данных с использованием библиотеки faker
+    """
+
+    def __init__(self, faker: Faker):
+        """
+
+        :param faker: Экземпляр класса Faker, который будет использоваться для генерации данных.
+        """
+        self.faker = faker
+
+    def enum(self, value: type([TEnum])) -> TEnum:
+        """
+        Выбирает случайное значение из enum-типа.
+        :param value:
+        :return: Случайное значение из перечислений.
+        """
+        return self.faker.enum(value)
+
+    def email(self) -> str:
+        """
+        Генерирует случайный email.
+
+        Если не указан, будет использовать случайный домен.
+        :return: Случайные email
+        """
+        return f'{time.time()}.{self.faker.email()}'
+
+    def category(self) -> str:
+        """
+        Генерирует случайную категорию покупки из предопределенного списка.
+
+        :return: Случайная категория.
+        """
+        return self.faker.random_element([
+            "gas",
+            "taxi",
+            "tolls",
+            "water",
+            "beauty",
+            "mobile",
+            "travel",
+            "parking",
+            "catalog",
+            "internet",
+            "satellite",
+            "education",
+            "government",
+            "healthcare",
+            "restaurants",
+            "electricity",
+            "supermarkets"
+        ])
+
+    def last_name(self) -> str:
+        """
+        Генерируется случайную фамилию.
+        :return: Случайная фамилия.
+        """
+        return self.faker.last_name()
+
+    def first_name(self) -> str:
+        """
+        Генерирует случайное имя.
+        :return: Случайное имя.
+        """
+        return self.faker.first_name()
+
+    def middle_name(self) -> str:
+        """
+        Генерирует случайное второе имя.
+        :return: Случайное имя.
+        """
+        return self.faker.first_name()
+
+    def phone_number(self) -> str:
+        """
+        Генерирует случайный номер телефона.
+        :return: Случайный номер телефона.
+        """
+        return self.faker.phone_number()
+
+    def float(self, start: int = 1, end: int = 100) -> float:
+        """
+        Генерирует случайное число float в указанном диапазоне.
+        :param start: Начало диапазона (включительно).
+        :param end: Конец диапазона (включительно).
+        :return: Случайное число float.
+        """
+        return self.faker.pyfloat(min_value=start, max_value=end, right_digits=2)
+
+    def amount(self) -> float:
+        """
+        Генерирует случайную денежную сумму.
+        :return: Сумма от 1 до 1000.
+        """
+        return self.float(1, 1000)
+
+fake = Fake(faker=Faker())
