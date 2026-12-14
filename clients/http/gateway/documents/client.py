@@ -33,7 +33,7 @@ class DocumentsGatewayHTTPClient(HTTPClient):
 
     def get_contract_document(self, account_id: str) -> GetContractDocumentResponseSchema:
         response = self.get_contract_document_api(account_id=account_id)
-        return GetContractDocumentResponseSchema(response.text)
+        return GetContractDocumentResponseSchema.model_validate_json(response.text)
 
 def build_documents_gateway_http_client() -> DocumentsGatewayHTTPClient:
     """
