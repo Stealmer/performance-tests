@@ -1,6 +1,7 @@
 from pydantic import BaseModel, Field, ConfigDict, HttpUrl
 from enum import StrEnum
 from datetime import datetime
+from tools.fakers import fake
 
 class OperationType(StrEnum):
     FEE = 'FEE'
@@ -87,12 +88,12 @@ class GetOperationResponseSchema(BaseModel):
 
 class MakeOperationRequestSchema(BaseModel):
     """
-    Базовая структура тела запроса для создания финансовой операции
+    Базовая структура тела запроса для создания финансовой операции c генерацией faker.
     """
     model_config = ConfigDict(populate_by_name=True)
 
-    status: OperationStatus
-    amount: float
+    status: OperationStatus = Field(default_factory=lambda: fake.enum(OperationStatus))
+    amount: float = Field(default_factory=fake.amount)
     card_id: str = Field(alias='cardId')
     account_id: str = Field(alias='accountId')
 
@@ -152,9 +153,9 @@ class MakeTransferOperationResponseSchema(MakeOperationResponseSchema):
 
 class MakePurchaseOperationRequestSchema(MakeOperationRequestSchema):
     """
-    Структура запроса для создания операции покупки.
+    Структура запроса для создания операции покупки с генерацией faker.
     """
-    category: str = Field()
+    category: str = Field(default_factory=fake.category)
 
 class MakePurchaseOperationResponseSchema(MakeOperationResponseSchema):
     """
@@ -185,17 +186,3 @@ class MakeCashWithdrawalOperationResponseSchema(MakeOperationResponseSchema):
     Структура ответа создания операции снятия наличных.
     """
     pass
-
-def test_data(card_id, account_id):
-    """
-    Тестовые данные для запросов POST по операциям.
-    :param card_id: Идентификатор карточки.
-    :param account_id: Идентификатор счета.
-    :return:
-    """
-    return MakeOperationRequestSchema(
-        status=OperationStatus.COMPLETED,
-        amount=55.77,
-        cardId=card_id,
-        accountId=account_id
-    )

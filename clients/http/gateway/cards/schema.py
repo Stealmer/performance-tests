@@ -30,7 +30,7 @@ class CardSchema(BaseModel):
     card_number: str = Field(alias='cardNumber')
     card_holder: str = Field(alias='cardHolder')
     expiry_date: date = Field(alias='expiryDate')
-    paymentSystem: CardPaymentSystem = Field(alias='paymentSystem')
+    payment_system: CardPaymentSystem = Field(alias='paymentSystem')
 
 class IssueVirtualCardRequestSchema(BaseModel):
     """
