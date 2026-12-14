@@ -173,8 +173,7 @@ def test_data(card_id, account_id):
     :param account_id: Идентификатор счета.
     :return:
     """
-    return MakeOperationRequestDict(
-        status="COMPLETED",
+    return MakeOperationRequestSchema(        status="COMPLETED",
         amount=55.77,
         cardId=card_id,
         accountId=account_id

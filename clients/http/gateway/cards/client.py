@@ -1,91 +1,57 @@
 from httpx import Response
-from typing import TypedDict
 from clients.http.client import HTTPClient
 from clients.http.gateway.client import build_gateway_http_client
+from clients.http.gateway.cards.schema import (
+    IssueVirtualCardRequestSchema,
+    IssuePhysicalCardResponseSchema,
+    IssueVirtualCardResponseSchema,
+    IssuePhysicalCardRequestSchema
+)
 
-class CardDict(TypedDict):
-    """
-    Описание структуры карты.
-    """
-    id: str
-    pin: str
-    cvv: str
-    type: str
-    status: str
-    accountId: str
-    cardNumber: str
-    cardHolder: str
-    expiryDate: str
-    paymentSystem: str
 
-class IssueVirtualCardRequestDict(TypedDict):
-    """
-    Структура данных для выпуска виртуальной карты.
-    """
-    userId: str
-    accountId: str
-
-class IssueVirtualCardResponseDict(TypedDict):
-    """
-    Описание структуры ответа выпуска виртуальной карты.
-    """
-    card: CardDict
-
-class IssuePhysicalCardRequestDict(TypedDict):
-    """
-    Структура данных для выпуска физической карты.
-    """
-    userId: str
-    accountId: str
-
-class IssuePhysicalCardResponseDict(TypedDict):
-    """
-    Описание структуры ответа выпуска физической карты.
-    """
-    card: CardDict
 
 class CardsGatewayHTTPClient(HTTPClient):
     """
     Клиент для взаимодействия с /api/v1/cards сервиса http-gateway.
     """
 
-    def issue_virtual_card_api(self, request: IssueVirtualCardRequestDict) -> Response:
+    def issue_virtual_card_api(self, request: IssueVirtualCardRequestSchema) -> Response:
         """
         Создание новой виртуальной карты.
         :param request: Словарь с данными userId и accountId пользователя.
         :return: Ответ от сервера (объект httpx.Response).
         """
-        self.post('/api/v1/cards/issue-virtual-card', json=request)
+        self.post('/api/v1/cards/issue-virtual-card', json=request.model_dump(by_alias=True))
 
-    def issue_physical_card_api(self, request: IssuePhysicalCardRequestDict) -> Response:
+    def issue_physical_card_api(self, request: IssuePhysicalCardRequestSchema) -> Response:
         """
         Создание новой физической карты.
         :param request: Словарь с данными userId и accountId пользователя.
         :return: Ответ от сервера (объект httpx.Response).
         """
-        return self.post('/api/v1/cards/issue-physical-card', json=request)
+        return self.post('/api/v1/cards/issue-physical-card', json=request.model_dump(by_alias=True))
 
-    def issue_virtual_card(self, user_id: str, account_id: str) -> IssueVirtualCardResponseDict:
+    def issue_virtual_card(self, user_id: str, account_id: str) -> IssueVirtualCardResponseSchema:
         """
         Верхне уровневая функция запроса и возврата JSON ответа при создании виртуальной карты.
         :param user_id: Идентификатор пользователя.
         :param account_id: Идентификатор счета.
         :return:
         """
-        request = IssueVirtualCardRequestDict(userId=user_id, accountId=account_id)
+        request = IssueVirtualCardRequestSchema(user_id=user_id, account_id=account_id)
         response = self.issue_virtual_card_api(request)
-        return response.json()
+        return IssueVirtualCardResponseSchema.model_validate_json(response.text)
 
-    def issue_physical_card(self, user_id: str, account_id: str) -> IssuePhysicalCardResponseDict:
+    def issue_physical_card(self, user_id: str, account_id: str) -> IssuePhysicalCardResponseSchema:
         """
         Верхне уровневая функция запроса и возврата JSON ответа при создании физической карты.
         :param user_id: Идентификатор пользователя.
         :param account_id: Идентификатор счета.
         :return:
         """
-        request = IssuePhysicalCardRequestDict(userId=user_id, accountId=account_id)
+        request = IssuePhysicalCardRequestSchema(user_id = user_id, account_id=account_id)
         response = self.issue_physical_card_api(request)
-        return response.json()
+        return IssuePhysicalCardResponseSchema.model_validate_json(response.text)
 
 def build_cards_gateway_http_client() -> CardsGatewayHTTPClient:
     """
