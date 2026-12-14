@@ -102,4 +102,4 @@ class Fake:
         """
         return self.float(1, 1000)
 
-fake = Fake(faker=Faker())
+fake = Fake(faker=Faker('ru_RU'))
