@@ -1,0 +1,22 @@
+//Используем синтаксиc protobuf3
+syntax = "proto3";
+//Название пакета (используется при генерации кода)
+package greeting;
+
+// Описание сервиса — набора доступных удалённых методов.
+service Greeter {
+  // Метод SayHello принимает HelloRequest и возвращает HelloReply.
+  rpc SayHello (HelloRequest) returns (HelloReply);
+}
+
+message HelloRequest {
+  // Сообщение запроса — содержит одно строковое поле `name`.
+  string name = 1;
+}
+
+message HelloReply {
+  // Сообщение ответа — строковое поле `message`, которое вернёт приветствие.
+  string message = 1;
+}
+
+//Комментарий: Это наш контракт. Он описывает всё, что нужно для клиента и сервера: как выглядит запрос, какой будет ответ, и какие методы доступны.
