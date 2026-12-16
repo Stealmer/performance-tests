@@ -1,5 +1,4 @@
 from faker import Faker
-from faker.contrib.pytest.plugin import faker
 from faker.providers.python import TEnum
 import time
 
