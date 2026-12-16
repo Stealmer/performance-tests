@@ -1,4 +1,3 @@
-from gevent.resolver.cares import channel
 from grpc import Channel
 
 from clients.grpc.client import GRPCClient
