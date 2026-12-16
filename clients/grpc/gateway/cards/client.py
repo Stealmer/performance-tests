@@ -18,6 +18,11 @@ class CardsGatewayGRPCClient(GRPCClient):
     Предоставляет высокоуровневые методы для получения и создания карт.
     """
     def __init__(self, channel: Channel):
+        """
+        Инициализация клиента с указанным gRPC-каналом.
+
+        :param channel: gRPC-канал для подключения к CardsGatewayService.
+        """
         super().__init__(channel)
         self.stub = CardsGatewayServiceStub(channel)
 
