@@ -1,4 +1,3 @@
-from gevent.resolver.cares import channel
 from grpc import Channel
 from clients.grpc.client import GRPCClient
 from clients.grpc.gateway.client import build_gateway_grpc_client
@@ -18,7 +17,7 @@ class UsersGatewayGRPCClient(GRPCClient):
 
         :param channel: gRPC-канал для подключения к UsersGatewayService.
         """
-        super.__init__(channel)
+        super().__init__(channel)
         self.stub = UsersGatewayServiceStub(channel) # gRPC-стаб, сгенерированный из .proto
 
     def get_user_api(self, request: GetUserRequest) -> GetUserResponse:
@@ -48,7 +47,7 @@ class UsersGatewayGRPCClient(GRPCClient):
         :param user_id: Идентификатор пользователя.
         :return: Ответ с информацией о пользователе.
         """
-        request = GetUserRequest(user_id=user_id)
+        request = GetUserRequest(id=user_id)
         return self.get_user_api(request)
 
     def create_user(self) -> CreateUserResponse:
