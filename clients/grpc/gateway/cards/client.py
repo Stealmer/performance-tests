@@ -18,7 +18,7 @@ class CardsGatewayGRPCClient(GRPCClient):
     Предоставляет высокоуровневые методы для получения и создания карт.
     """
     def __init__(self, channel: Channel):
-        super.__init__(channel)
+        super().__init__(channel)
         self.stub = CardsGatewayServiceStub(channel)
 
     def issue_virtual_card_api(self, request: IssueVirtualCardRequest) -> IssueVirtualCardResponse:
