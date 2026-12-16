@@ -65,4 +65,4 @@ def build_cards_gateway_grpc_client() -> CardsGatewayGRPCClient:
 
     :return: Инициализированный клиент для CardsGatewayService.
     """
-    return build_gateway_grpc_client(channel=build_gateway_grpc_client())
+    return CardsGatewayGRPCClient(channel=build_gateway_grpc_client())
