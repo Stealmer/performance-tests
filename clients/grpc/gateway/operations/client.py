@@ -1,8 +1,7 @@
-from grpc import Channel
+from grpc import Channel, Status
 
 from clients.grpc.client import GRPCClient
 from clients.grpc.gateway.client import build_gateway_grpc_client
-from clients.http.gateway.operations.schema import OperationStatus
 from contracts.services.gateway.operations.operations_gateway_service_pb2_grpc import OperationsGatewayServiceStub
 
 from contracts.services.gateway.operations.rpc_get_operations_pb2 import (GetOperationsRequest, GetOperationsResponse)
@@ -44,6 +43,7 @@ from contracts.services.gateway.operations.rpc_make_cash_withdrawal_operation_pb
     MakeCashWithdrawalOperationRequest
 )
 
+from contracts.services.operations.operation_pb2 import OperationStatus
 from tools.fakers import fake
 
 class OperationsGatewayGRPCClient(GRPCClient):
@@ -207,7 +207,7 @@ class OperationsGatewayGRPCClient(GRPCClient):
         :return: Ответ с информацией о созданном операции.
         """
         request = MakeTopUpOperationRequest(
-            status=fake.enum(OperationStatus),
+            status=fake.proto_enum(OperationStatus),
             amount=fake.amount(),
             card_id=card_id,
             account_id=account_id,
@@ -220,7 +220,7 @@ class OperationsGatewayGRPCClient(GRPCClient):
         :return: Ответ с информацией о созданном операции.
         """
         request = MakeCashbackOperationRequest(
-            status=fake.enum(OperationStatus),
+            status=fake.proto_enum(OperationStatus),
             amount=fake.amount(),
             card_id=card_id,
             account_id=account_id,
@@ -233,7 +233,7 @@ class OperationsGatewayGRPCClient(GRPCClient):
         :return: Ответ с информацией о созданном операции.
         """
         request = MakeTransferOperationRequest(
-            status=fake.enum(OperationStatus),
+            status=fake.proto_enum(OperationStatus),
             amount=fake.amount(),
             card_id=card_id,
             account_id=account_id,
@@ -246,7 +246,7 @@ class OperationsGatewayGRPCClient(GRPCClient):
         :return: Ответ с информацией о созданном операции.
         """
         request = MakePurchaseOperationRequest(
-            status=fake.enum(OperationStatus),
+            status=fake.proto_enum(OperationStatus),
             amount=fake.amount(),
             card_id=card_id,
             account_id=account_id,
@@ -260,10 +260,11 @@ class OperationsGatewayGRPCClient(GRPCClient):
         :return: Ответ с информацией о созданном операции.
         """
         request = MakeBillPaymentOperationRequest(
-            status=fake.enum(OperationStatus),
-            amount=fake.amount(),
-            card_id=card_id,
             account_id=account_id,
+            amount=fake.amount(),
+            status=fake.enum(OperationStatus),
+            card_id=card_id,
+
         )
         return self.make_bill_payment_operation_api(request)
 
@@ -273,7 +274,7 @@ class OperationsGatewayGRPCClient(GRPCClient):
         :return: Ответ с информацией о созданном операции.
         """
         request = MakeCashWithdrawalOperationRequest(
-            status=fake.enum(OperationStatus),
+            status=fake.proto_enum(OperationStatus),
             amount=fake.amount(),
             card_id=card_id,
             account_id=account_id,
