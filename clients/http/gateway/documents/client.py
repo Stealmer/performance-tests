@@ -6,7 +6,6 @@ from clients.http.gateway.documents.schema import (
     GetContractDocumentResponseSchema,
     GetTariffDocumentResponseSchema
 )
-from httpx_client import client
 
 
 class DocumentsGatewayHTTPClient(HTTPClient):
