@@ -1,4 +1,4 @@
-from clients.http.client import HTTPClient
+from clients.http.client import HTTPClient, HTTPClientExtensions # Импортируем тип extensions
 from clients.http.gateway.client import build_gateway_http_client
 from httpx import Response, QueryParams
 from clients.http.gateway.operations.schema import *
@@ -14,7 +14,13 @@ class OperationsGatewayHTTPClient(HTTPClient):
         :param query: Объект с параметрами запроса. {'account_id': '1234'}
         :return: Ответ сервера (объект httpx.Response)
         """
-        return self.get('/api/v1/operations', params=QueryParams(**query.model_dump(by_alias=True)))
+        return self.get(
+            '/api/v1/operations',
+            params=QueryParams(**query.model_dump(by_alias=True)),
+            extensions=HTTPClientExtensions(route='/api/v1/operations')
+            # Явно передаём логическое имя маршрута
+
+        )
 
     def get_operations_summary_api(self, query: GetOperationsSummaryQuerySchema) -> Response:
         """
@@ -31,7 +37,11 @@ class OperationsGatewayHTTPClient(HTTPClient):
         :param operation_id: Идентификатор операции.
         :return: Ответ сервера (объект httpx.Response)
         """
-        return self.get(f'/api/v1/operations/operations-receipt/{operation_id}')
+        return self.get(
+            f'/api/v1/operations/operations-receipt/{operation_id}',
+            extensions=HTTPClientExtensions(route='/api/v1/operations/operations-receipt/{operation_id}')
+            # Явно передаём логическое имя маршрута
+        )
 
     def get_operation_api(self, operation_id: str) -> Response:
         """
@@ -39,7 +49,11 @@ class OperationsGatewayHTTPClient(HTTPClient):
         :param operation_id: Идентификатор операции.
         :return: Ответ сервера (объект httpx.Response)
         """
-        return self.get(f'/api/v1/operations/{operation_id}')
+        return self.get(
+            f'/api/v1/operations/{operation_id}',
+            extensions=HTTPClientExtensions(route='/api/v1/operations/{operation_id}')
+            # Явно передаём логическое имя маршрута
+        )
 
     def make_fee_operation_api(self, request: MakeFeeOperationRequestSchema) -> Response:
         """
