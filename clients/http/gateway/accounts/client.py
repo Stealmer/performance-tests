@@ -4,8 +4,6 @@ from httpx import Response, QueryParams
 from clients.http.gateway.accounts.schema import *
 from locust.env import Environment
 
-from httpx_client import client
-
 
 class AccountsGatewayHTTPClient(HTTPClient):
     """

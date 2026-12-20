@@ -1,5 +1,4 @@
 import time
-
 from httpx import Response, Request, HTTPStatusError, HTTPError
 from locust.env import Environment
 

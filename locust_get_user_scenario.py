@@ -27,7 +27,7 @@ class GetUserScenario(User):
         # Шаг 2: создаем пользователя через API
         self.create_user_response = self.users_gateway_client.create_user()
 
-    @task
+    @task(1)
     def get_user(self):
         """
         Основная нагрузочная задача: получение информации о пользователе.
