@@ -1,4 +1,5 @@
-from locust import User, between, task
+from locust import task
+from tools.locust.user import LocustBaseUser
 
 from contracts.services.gateway.accounts.rpc_open_deposit_account_pb2 import OpenDepositAccountResponse
 from contracts.services.gateway.users.rpc_create_user_pb2 import CreateUserResponse
@@ -50,10 +51,8 @@ class GetAccountsTaskSet(GatewayGRPCTaskSet):
         self.accounts_gateway_client.get_accounts(user_id=self.create_user_response.user.id)
 
 
-class GetAccountsScenarioUser(User):
+class GetAccountsScenarioUser(LocustBaseUser):
     """
     Пользователь Locust, исполняющий сценарий получения счетов пользователя.
     """
-    host = 'localhost'
     tasks = [GetAccountsTaskSet]
-    wait_time = between(1, 3)
