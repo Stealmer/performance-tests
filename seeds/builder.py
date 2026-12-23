@@ -215,7 +215,7 @@ class SeedsBuilder:
                 self.build_transfer_operation_result(card_id=card_id, account_id=account_id)
                 for _ in range(plan.transfer_operations.count)
             ],
-            cash_cash_withdrawal_operations=[
+            cash_withdrawal_operations=[
                 self.build_cash_withdrawal_operation_result(card_id=card_id, account_id=account_id)
                 for _ in range(plan.cash_withdrawal_operations.count)
             ]
@@ -264,7 +264,7 @@ class SeedsBuilder:
                 self.build_transfer_operation_result(card_id=card_id, account_id=account_id)
                 for _ in range(plan.transfer_operations.count)
             ],
-            cash_cash_withdrawal_operations=[
+            cash_withdrawal_operations=[
                 self.build_cash_withdrawal_operation_result(card_id=card_id, account_id=account_id)
                 for _ in range(plan.cash_withdrawal_operations.count)
             ]
@@ -295,11 +295,11 @@ class SeedsBuilder:
                 for _ in range(plan.deposit_accounts.count)
             ],
             debit_card_accounts=[
-                self.build_debit_card_account_result(user_id=response.user.id)
+                self.build_debit_card_account_result(plan=plan.debit_card_accounts, user_id=response.user.id)
                 for _ in range(plan.debit_card_accounts.count)
             ],
             credit_card_accounts=[
-                self.build_credit_card_account_result(user_id=response.user.id)
+                self.build_credit_card_account_result(plan=plan.credit_card_accounts, user_id=response.user.id)
                 for _ in range(plan.credit_card_accounts.count)
             ]
         )
